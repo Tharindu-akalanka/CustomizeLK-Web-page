@@ -75,11 +75,11 @@ const NAME_MAPPING: Record<string, string> = {
 // 1-based index from user mapped to 0-based array
 // 33 is marked remove, so we use -1
 const PRICE_LIST = [
-    12000, 12500, 8000, 12500, 10500, 12500, 8000, 12500, 15000, 12500,
-    12500, 15000, 11000, 18000, 15000, 13000, 15000, 12000, 12500, 8000,
-    12000, 12000, 15000, 8000, 15000, 11000, 8000, 13000, 13000, 8000,
-    15000, 6500, -1, 6000, 5000, 7500, 15000, 15500, 9000, 13500,
-    8000, 6000
+    14000, 14500, 10000, 14500, 12500, 14500, 10000, 14500, 17000, 14500,
+    14500, 17000, 13000, 20000, 17000, 15000, 17000, 14000, 14500, 10000,
+    14000, 14000, 17000, 10000, 17000, 13000, 10000, 15000, 15000, 10000,
+    17000, 8500, -1, 8000, 7000, 9500, 17000, 17500, 11000, 15500,
+    10000, 8000
 ];
 
 export function getShopProducts(): Product[] {
@@ -114,7 +114,7 @@ export function getShopProducts(): Product[] {
             files.forEach(file => {
                 // Check if this item should be skipped (removed)
                 // Use designated price from list
-                const designatedPrice = (priceIndex < PRICE_LIST.length) ? PRICE_LIST[priceIndex] : 25000;
+                const designatedPrice = (priceIndex < PRICE_LIST.length) ? PRICE_LIST[priceIndex] : 27000;
                 priceIndex++;
 
                 if (designatedPrice === -1) {
