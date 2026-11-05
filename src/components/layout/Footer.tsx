@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Facebook, Instagram, Twitter, MessageCircle } from "lucide-react";
+import { Facebook, Instagram, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import Image from "next/image";
 
 export default function Footer() {
@@ -23,7 +22,7 @@ export default function Footer() {
                             />
                         </Link>
                         <p className="text-sm text-muted-foreground leading-relaxed">
-                            Sri Lanka's premier custom footwear studio. We craft unique, personalized shoes that help you express your individual style.
+                            Custom shoes and T-shirts, made for your individual style. Discover a new way to express yourself with CustomizeLK in Sri Lanka.
                         </p>
                         <div className="flex items-center gap-4">
                             <Link href="https://web.facebook.com/profile.php?id=61587498577353" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
@@ -50,8 +49,8 @@ export default function Footer() {
                         <h4 className="font-semibold mb-4">Shop</h4>
                         <ul className="space-y-2 text-sm text-muted-foreground">
                             <li><Link href="/shop" className="hover:text-foreground transition-colors">All Products</Link></li>
-                            <li><Link href="/shop?category=men" className="hover:text-foreground transition-colors">Men</Link></li>
-                            <li><Link href="/shop?category=women" className="hover:text-foreground transition-colors">Women</Link></li>
+                            <li><Link href="/shop?collection=shoes" className="hover:text-foreground transition-colors">Custom Shoes</Link></li>
+                            <li><Link href="/tshirts" className="hover:text-foreground transition-colors">T-Shirts</Link></li>
                             <li><Link href="/shop?category=deals" className="hover:text-foreground transition-colors">Deals</Link></li>
                             <li><Link href="/customize" className="hover:text-foreground transition-colors">Custom Studio</Link></li>
                         </ul>
@@ -63,7 +62,7 @@ export default function Footer() {
                         <ul className="space-y-2 text-sm text-muted-foreground">
                             <li><Link href="/contact" className="hover:text-foreground transition-colors">Contact Us</Link></li>
                             <li><Link href="/facilities" className="hover:text-foreground transition-colors">Our Facilities</Link></li>
-                            <li><Link href="#" className="hover:text-foreground transition-colors">Shipping Policy</Link></li>
+                            <li><Link href="/faqs" className="hover:text-foreground transition-colors">Shipping & care</Link></li>
                             <li><Link href="/faqs" className="hover:text-foreground transition-colors">FAQs</Link></li>
                         </ul>
                     </div>
@@ -72,12 +71,11 @@ export default function Footer() {
                     <div>
                         <h4 className="font-semibold mb-4">Stay in the loop</h4>
                         <p className="text-sm text-muted-foreground mb-4">
-                            Subscribe to get special offers, free giveaways, and unique deals.
+                            Follow our latest designs, new collections and studio updates.
                         </p>
-                        <form className="flex gap-2" onSubmit={(e) => e.preventDefault()}>
-                            <Input placeholder="Enter your email" type="email" className="max-w-[200px]" />
-                            <Button type="submit">Subscribe</Button>
-                        </form>
+                        <Button variant="outline" asChild>
+                            <a href="https://www.instagram.com/cust_omizelk/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
+                        </Button>
                     </div>
                 </div>
 

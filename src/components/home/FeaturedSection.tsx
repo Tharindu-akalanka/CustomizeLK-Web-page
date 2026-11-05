@@ -23,7 +23,7 @@ export default function FeaturedSection() {
         <section className="py-16 bg-background">
             <div className="container mx-auto px-4">
                 <div className="flex items-center justify-between mb-8">
-                    <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Best Sellers</h2>
+                    <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Featured Custom Shoes</h2>
                     <Button variant="ghost" asChild className="hidden sm:flex">
                         <Link href="/shop" className="group">
                             View All <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />

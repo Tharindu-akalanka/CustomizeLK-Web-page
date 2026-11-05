@@ -8,6 +8,8 @@ export interface CartItem {
     image: string;
     size: string;
     quantity: number;
+    sizes?: string[];
+    estimated?: boolean;
 }
 
 interface CartStore {

@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CustomizeLK | Premium Footwear Customization",
-  description: "Create your own custom footwear design with CustomizeLK. Sri Lanka's premium customization studio.",
+  title: "CustomizeLK | Custom Shoes & T-Shirts",
+  description: "Express your style with CustomizeLK custom shoes and T-shirts in Sri Lanka. Explore hand-painted footwear and our T-shirt collection.",
   icons: {
     icon: "/pre logo.png",
   },

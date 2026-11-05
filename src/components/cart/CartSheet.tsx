@@ -11,7 +11,7 @@ import { useState, useEffect } from "react";
 import { Badge } from "@/components/ui/badge";
 
 export default function CartSheet() {
-    const { items, removeItem, count, clearCart, updateItemSize } = useCartStore();
+    const { items, removeItem, count, updateItemSize } = useCartStore();
     const [mounted, setMounted] = useState(false);
     const [name, setName] = useState("");
     const [address, setAddress] = useState("");
@@ -49,12 +49,13 @@ Phone: ${phone}
 *Order Summary:*
 ${orderSummary}
 
-*Total Amount: Rs. ${total.toLocaleString()}*`;
+*Estimated item total: Rs. ${total.toLocaleString()} (delivery excluded)*
+Please confirm availability, final price, payment and delivery before confirming this order.`;
 
         const encodedMessage = encodeURIComponent(message);
         const whatsappUrl = `https://wa.me/94784770089?text=${encodedMessage}`;
 
-        window.open(whatsappUrl, "_blank");
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     };
 
     return (
@@ -106,7 +107,7 @@ ${orderSummary}
                                                         onChange={(e) => updateItemSize(item.id, item.size, e.target.value)}
                                                         className="h-6 text-xs border rounded bg-background px-1"
                                                     >
-                                                        {["US 6", "US 7", "US 8", "US 9", "US 10", "US 11", "US 12"].map((size) => (
+                                                        {(item.sizes || ["US 6", "US 7", "US 8", "US 9", "US 10", "US 11", "US 12"]).map((size) => (
                                                             <option key={size} value={size}>
                                                                 {size}
                                                             </option>
@@ -122,6 +123,7 @@ ${orderSummary}
                                                         size="icon"
                                                         className="h-8 w-8 text-destructive"
                                                         onClick={() => removeItem(item.id, item.size)}
+                                                        aria-label={`Remove ${item.title} size ${item.size}`}
                                                     >
                                                         <Trash2 className="h-4 w-4" />
                                                     </Button>
@@ -156,7 +158,7 @@ ${orderSummary}
                                 </div>
 
                                 <div className="flex items-center justify-between font-bold text-lg">
-                                    <span>Total</span>
+                                    <span>Item total{items.some(item => item.estimated) ? " (est.)" : ""}</span>
                                     <span>Rs. {total.toLocaleString()}</span>
                                 </div>
 

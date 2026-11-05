@@ -19,24 +19,8 @@ interface MenuItem {
 const menuItems: MenuItem[] = [
     { label: "Home", href: "/" },
     { label: "Shop", href: "/shop" },
-    {
-        label: "Men",
-        href: "/shop?category=men",
-        children: [
-            { label: "Casual", href: "/shop?category=men&type=casual" },
-            { label: "Formal", href: "/shop?category=men&type=formal" },
-            { label: "Sandals", href: "/shop?category=men&type=sandals" },
-        ],
-    },
-    {
-        label: "Women",
-        href: "/shop?category=women",
-        children: [
-            { label: "Heels", href: "/shop?category=women&type=heels" },
-            { label: "Flats", href: "/shop?category=women&type=flats" },
-            { label: "Sneakers", href: "/shop?category=women&type=sneakers" },
-        ],
-    },
+    { label: "Custom Shoes", href: "/shop?collection=shoes" },
+    { label: "T-Shirts", href: "/tshirts" },
 
     { label: "Customize", href: "/customize" },
     { label: "Facilities", href: "/facilities" },
@@ -129,7 +113,7 @@ export default function MobileMenu() {
                     </div>
                 </ScrollArea>
                 <div className="p-4 border-t bg-accent/10">
-                    <p className="text-xs text-center text-muted-foreground">© 2026 CustomizeLK</p>
+                    <p className="text-xs text-center text-muted-foreground">Â© 2026 CustomizeLK</p>
                 </div>
             </SheetContent>
         </Sheet>

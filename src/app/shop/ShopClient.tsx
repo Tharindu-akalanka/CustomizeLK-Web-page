@@ -24,6 +24,7 @@ export default function ShopClient({ initialProducts }: ShopClientProps) {
     const router = useRouter();
 
     const categoryParam = searchParams.get("category");
+    const collectionParam = searchParams.get("collection");
     const typeParam = searchParams.get("type");
     const sortParam = searchParams.get("sort");
 
@@ -90,7 +91,7 @@ export default function ShopClient({ initialProducts }: ShopClientProps) {
                     <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
                         <div>
                             <h1 className="text-3xl font-bold tracking-tight capitalize">
-                                {categoryParam === 'deals' ? 'Deals' : categoryParam || "All Products"}
+                                {categoryParam === 'deals' ? 'Deals' : categoryParam || (collectionParam === "shoes" ? "Custom Shoes" : "Shop CustomizeLK")}
                             </h1>
                             <p className="text-muted-foreground text-sm mt-1">
                                 {filteredProducts.length} results
@@ -142,6 +143,12 @@ export default function ShopClient({ initialProducts }: ShopClientProps) {
                         </div>
                     </div>
 
+                    <div className="mb-8 flex flex-wrap gap-3">
+                        <Button variant="outline" asChild><a href="/shop?collection=shoes">Custom Shoes</a></Button>
+                        <Button variant="outline" asChild><a href="/tshirts">Explore T-Shirts →</a></Button>
+                        <Button variant="outline" asChild><a href="/customize/shoes">Customize your Air Force 1</a></Button>
+                    </div>
+                    <p className="mb-6 text-sm text-muted-foreground">Browse our custom shoe designs below. For T-shirt designs, sizes and prices, explore our T-shirt collection.</p>
                     {filteredProducts.length > 0 ? (
                         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                             {filteredProducts.map((product) => (

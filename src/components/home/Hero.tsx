@@ -29,17 +29,17 @@ export default function Hero() {
                     className="max-w-2xl space-y-6"
                 >
                     <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter text-foreground drop-shadow-sm">
-                        OWN YOUR DESIGN
+                        WEAR YOUR OWN STYLE
                     </h1>
                     <p className="text-lg md:text-xl text-muted-foreground max-w-[500px] drop-shadow-sm">
-                        Custom artwork on premium footwear. Made to order for the unique you.
+                        Custom shoes and T-shirts. One brand, endless ways to express yourself.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 pt-4">
                         <Button size="lg" asChild className="text-base px-8">
-                            <Link href="/shop">Shop Now</Link>
+                            <Link href="/shop?collection=shoes">Shop Custom Shoes</Link>
                         </Button>
                         <Button size="lg" variant="outline" asChild className="text-base px-8 bg-background/50 backdrop-blur-sm hover:bg-background/80">
-                            <Link href="/customize">Start Customizing</Link>
+                            <Link href="/tshirts">Explore T-Shirts</Link>
                         </Button>
                     </div>
                 </motion.div>

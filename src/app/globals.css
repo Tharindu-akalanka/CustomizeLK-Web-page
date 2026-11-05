@@ -81,3 +81,38 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Keep the live canvas in reach while mobile users adjust their design. */
+@media (max-width: 767px) {
+  .custom-studio { min-width: 0; }
+  .custom-studio > section:first-child { padding: 1.25rem; }
+  .custom-studio > section:first-child h1,
+  .custom-studio > section:first-child h2 { font-size: 1.875rem; }
+  .custom-studio .studio-preview {
+    position: sticky;
+    top: 4rem;
+    z-index: 20;
+    padding: 0.5rem;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
+  }
+  .custom-studio .studio-preview > svg {
+    display: block;
+    height: min(30svh, 260px);
+    width: 100%;
+  }
+  .custom-studio .studio-preview > div { padding: 0.35rem 0.5rem; }
+  .custom-studio .studio-preview > p { display: none; }
+  .custom-studio button { min-height: 44px; white-space: normal; }
+  .custom-studio input:not([type="range"]):not([type="checkbox"]),
+  .custom-studio select,
+  .custom-studio textarea { font-size: 16px; min-width: 0; }
+  .custom-studio input[type="range"] { min-height: 44px; margin-top: 0.25rem; }
+  .custom-studio input[type="file"]::file-selector-button {
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    margin-right: 0.5rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.5rem;
+    background: hsl(var(--background));
+  }
+}

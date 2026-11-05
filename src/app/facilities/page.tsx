@@ -16,7 +16,7 @@ export default function FacilitiesPage() {
         <div className="min-h-screen flex flex-col font-sans">
             <Header />
             <main className="flex-1 container mx-auto px-4 py-12">
-                <h1 className="text-4xl font-bold tracking-tight mb-8 text-center">Our Facilities</h1>
+                <h1 className="text-4xl font-bold tracking-tight mb-8 text-center">Our Footwear Craft</h1>
                 <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-16">
                     At CustomizeLK, we combine traditional craftsmanship with modern technology to deliver premium quality custom footwear.
                 </p>

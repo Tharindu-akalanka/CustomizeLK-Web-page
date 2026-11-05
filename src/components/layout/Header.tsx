@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Search, User, Menu } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import MobileMenu from "./MobileMenu";
@@ -14,14 +14,11 @@ import {
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import CartSheet from "@/components/cart/CartSheet";
-import { Input } from "@/components/ui/input";
 
 export default function Header() {
     const [scrolled, setScrolled] = useState(false);
-    const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
-        setMounted(true);
         const handleScroll = () => {
             setScrolled(window.scrollY > 20);
         };
@@ -39,7 +36,7 @@ export default function Header() {
             <div className="container mx-auto px-4 h-16 md:h-20 flex items-center justify-between">
                 {/* Mobile Menu & Logo */}
                 <div className="flex items-center gap-4">
-                    <div className="md:hidden">
+                    <div className="lg:hidden">
                         <MobileMenu />
                     </div>
 
@@ -57,14 +54,14 @@ export default function Header() {
                             alt="CustomizeLK Logo"
                             width={150}
                             height={40}
-                            className="h-8 md:h-10 w-auto object-contain"
+                            className="h-6 sm:h-8 md:h-10 w-auto object-contain"
                             priority
                         />
                     </Link>
                 </div>
 
                 {/* Desktop Navigation */}
-                <nav className="hidden lg:flex items-center gap-8">
+                <nav className="hidden lg:flex items-center gap-5">
                     <Link href="/" className="text-sm font-medium hover:text-primary transition-colors">
                         Home
                     </Link>
@@ -74,7 +71,10 @@ export default function Header() {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="start">
                             <DropdownMenuItem asChild>
-                                <Link href="/shop" className="w-full">All Products</Link>
+                                <Link href="/shop?collection=shoes" className="w-full">Custom Shoes</Link>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem asChild>
+                                <Link href="/tshirts" className="w-full">T-Shirts</Link>
                             </DropdownMenuItem>
                             <DropdownMenuItem asChild>
                                 <Link href="/shop?sort=new" className="w-full">New Arrivals</Link>
@@ -82,24 +82,8 @@ export default function Header() {
                         </DropdownMenuContent>
                     </DropdownMenu>
 
-                    <DropdownMenu>
-                        <DropdownMenuTrigger className="text-sm font-medium hover:text-primary transition-colors focus:outline-none">Men</DropdownMenuTrigger>
-                        <DropdownMenuContent>
-                            <DropdownMenuItem asChild><Link href="/shop?category=men" className="w-full">All Men</Link></DropdownMenuItem>
-                            <DropdownMenuItem asChild><Link href="/shop?category=men&type=casual" className="w-full">Casual</Link></DropdownMenuItem>
-                            <DropdownMenuItem asChild><Link href="/shop?category=men&type=formal" className="w-full">Formal</Link></DropdownMenuItem>
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-
-                    <DropdownMenu>
-                        <DropdownMenuTrigger className="text-sm font-medium hover:text-primary transition-colors focus:outline-none">Women</DropdownMenuTrigger>
-                        <DropdownMenuContent>
-                            <DropdownMenuItem asChild><Link href="/shop?category=women" className="w-full">All Women</Link></DropdownMenuItem>
-                            <DropdownMenuItem asChild><Link href="/shop?category=women&type=heels" className="w-full">Heels</Link></DropdownMenuItem>
-                            <DropdownMenuItem asChild><Link href="/shop?category=women&type=sneakers" className="w-full">Sneakers</Link></DropdownMenuItem>
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-
+                    <Link href="/shop?collection=shoes" className="text-sm font-medium hover:text-primary transition-colors">Custom Shoes</Link>
+                    <Link href="/tshirts" className="text-sm font-medium hover:text-primary transition-colors">T-Shirts</Link>
 
                     <Link href="/customize" className="text-sm font-medium hover:text-primary transition-colors">
                         Customize
@@ -111,13 +95,8 @@ export default function Header() {
 
                 {/* Right Icons */}
                 <div className="flex items-center gap-2 md:gap-4">
-                    <Button variant="ghost" size="icon" className="hidden md:flex">
-                        <Search className="h-5 w-5" />
-                        <span className="sr-only">Search</span>
-                    </Button>
-                    <Button variant="ghost" size="icon" className="hidden md:flex">
-                        <User className="h-5 w-5" />
-                        <span className="sr-only">Account</span>
+                    <Button variant="ghost" size="icon" asChild className="hidden sm:inline-flex">
+                        <a href="https://wa.me/94784770089" target="_blank" rel="noopener noreferrer" aria-label="Chat with CustomizeLK on WhatsApp"><MessageCircle className="h-5 w-5" /></a>
                     </Button>
                     <CartSheet />
                 </div>

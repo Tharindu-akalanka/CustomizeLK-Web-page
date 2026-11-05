@@ -13,7 +13,7 @@ export default function ServicesStrip() {
                     <div className="flex flex-col items-center text-center space-y-2">
                         <ShieldCheck className="h-8 w-8 mb-2 text-primary" />
                         <h3 className="font-semibold">Quality Guarantee</h3>
-                        <p className="text-xs text-muted-foreground max-w-[150px]">Premium paints and sealants for lasting durability.</p>
+                        <p className="text-xs text-muted-foreground max-w-[150px]">Carefully finished products, with attention to every detail.</p>
                     </div>
                     <div className="flex flex-col items-center text-center space-y-2">
                         <Phone className="h-8 w-8 mb-2 text-primary" />

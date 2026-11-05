@@ -14,6 +14,14 @@ export const metadata: Metadata = {
 export default function FAQPage() {
     const faqs = [
         {
+            question: "Does CustomizeLK sell T-shirts too?",
+            answer: "Yes! Our T-shirt collection is available alongside our custom shoes. Visit the T-Shirts page to choose a ready design or upload your own artwork. T-shirts are approximately Rs. 2,500; final pricing and availability are confirmed by our team."
+        },
+        {
+            question: "How do I order a T-shirt?",
+            answer: "Choose a ready design or upload your artwork in our T-shirt studio, select a size and quantity, and send your order request on WhatsApp. For a custom tee, attach your original artwork and downloaded previews in the chat. Our team confirms availability, final price and delivery before payment."
+        },
+        {
             question: "How long does it take to receive my custom shoes?",
             answer: "Our standard processing time for custom orders is 7-14 business days. Shipping usually takes an additional 2-3 business days within Sri Lanka. You will receive a tracking number once your order is shipped."
         },
