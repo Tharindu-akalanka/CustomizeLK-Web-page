@@ -1,29 +1,42 @@
 # CustomizeLK
 
-CustomizeLK is a Sri Lankan custom footwear and apparel storefront built with Next.js, React, TypeScript, and Tailwind CSS. It includes a shoe catalog, persistent client-side cart, and interactive shoe and T-shirt artwork customizers.
+A custom footwear and apparel storefront for Sri Lanka. Live site: [customizelk.com](https://customizelk.com)
 
-## Continue the project
+## Features
 
-Start with [CONTINUATION.md](CONTINUATION.md). It describes the current project structure and working state, key routes and files, setup, deployment, known caveats, and a reusable prompt for Claude or Antigravity. Check the current Git status before editing; preserve any existing user changes.
+- Shoe catalogue with filtering and sorting
+- Shoe and T-shirt artwork customizers
+- Shopping cart saved in the browser
 
-## Local development
+The site does not yet have checkout or payments.
 
-Requirements: Node.js 20 or compatible and npm.
+## Tech stack
+
+Next.js (App Router), React, TypeScript, Tailwind CSS, Zustand
+
+## Run locally
+
+Requires Node.js 20.9 or newer.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
-AI-generated preview uses the `GOOGLE_API_KEY` environment variable. For local development, put it in `.env.local`; never commit that file or expose its contents. This app is configured for static export and GitHub Pages, so see the continuation guide before changing server-backed features or deployment behavior.
+Open http://localhost:3000.
 
 ## Commands
 
-- `npm run dev` starts the development server.
-- `npm run build` builds the static site into `out/`.
-- `npm run lint` runs ESLint.
-- `npm run deploy` publishes `out/` using `gh-pages` (manual deployment).
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build the static site into `out/` |
+| `npm run lint` | Run ESLint |
 
-GitHub Actions deploys the `main` branch to GitHub Pages. The custom domain is configured in `CNAME`.
+## Deployment
+
+Pushing to `main` deploys the site to GitHub Pages through GitHub Actions.
+
+## Note on AI preview
+
+The AI preview code needs a server and a `GOOGLE_API_KEY`. GitHub Pages serves only static files, so it does not run on the live site. Never commit `.env.local`.
