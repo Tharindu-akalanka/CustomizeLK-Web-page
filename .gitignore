@@ -24,6 +24,15 @@
 .DS_Store
 *.pem
 
+# Local build/debug artifacts and scratch notes
+/build.log
+/debug_models.js
+/get_dimensions.mjs
+/models_list.txt
+/output/mockup-prompts.md
+/src/app/sitemap.ts.bak
+/CONTINUATION.md
+
 # debug
 npm-debug.log*
 yarn-debug.log*
